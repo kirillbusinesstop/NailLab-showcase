@@ -1,0 +1,672 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head><base href="https://d16ilfvy4mv02r.cloudfront.net/workspaces/CcicD8Lj3qv37HQVcojXOf1PHhiUjgya/f53b87e0-f9e2-4e7e-a040-29e2413f2b34/files/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAIL LAB — Студия маникюра</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF7F4;
+    --bg-2:#F3EEE9;
+    --card:#FFFFFF;
+    --ink:#2C2A29;
+    --ink-soft:#847d78;
+    --border:#E7E0D9;
+    --accent:#E8C5C8;
+    --accent-dark:#d9a7ac;
+    --sage:#D4DCCE;
+    --sage-dark:#b9c6ae;
+    --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Playfair Display',serif;font-weight:700;color:var(--ink);}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  section{padding:100px 0;}
+
+  .reveal{opacity:0.001;transform:translateY(36px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,247,244,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 24px;max-width:1180px;margin:0 auto;
+  }
+  .logo{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;letter-spacing:1px;}
+  .logo span{color:var(--accent-dark);}
+  .nav-links{display:flex;gap:32px;font-size:14px;font-weight:500;color:var(--ink-soft);}
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--accent-dark);}
+  .nav-cta{
+    background:var(--accent);color:var(--ink);padding:12px 26px;border-radius:100px;
+    font-weight:600;font-size:14px;transition:background .2s ease, transform .2s ease;
+  }
+  .nav-cta:hover{background:var(--accent-dark);transform:translateY(-2px);}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+  .burger span{width:24px;height:2px;background:var(--ink);}
+
+  /* HERO */
+  .hero{padding:80px 0 70px;position:relative;}
+  .hero-grid{display:grid;grid-template-columns:1fr 0.9fr;gap:60px;align-items:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:2px;
+    text-transform:uppercase;color:var(--accent-dark);font-weight:600;margin-bottom:20px;
+  }
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--accent-dark);}
+  .hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.15;margin-bottom:22px;}
+  .hero h1 em{font-style:italic;color:var(--accent-dark);}
+  .hero p.sub{font-size:17px;color:var(--ink-soft);max-width:540px;margin-bottom:36px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:17px 32px;font-weight:600;font-size:15px;border:none;cursor:pointer;
+    border-radius:100px;transition:all .25s ease;font-family:'Inter',sans-serif;
+  }
+  .btn-primary{background:var(--ink);color:#fff;}
+  .btn-primary:hover{background:var(--accent-dark);transform:translateY(-2px);box-shadow:0 12px 24px rgba(232,197,200,0.5);}
+  .btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--ink);}
+  .btn-outline:hover{background:var(--ink);color:#fff;}
+
+  .hero-visual{
+    position:relative;border-radius:24px;overflow:hidden;
+    aspect-ratio:4/5;background:linear-gradient(160deg,#f6ece7,#eee0da);
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--border);
+  }
+  .hero-visual .frame{
+    position:absolute;inset:16px;border:1px solid rgba(255,255,255,0.6);border-radius:18px;
+  }
+  .hero-slides{position:absolute;inset:0;}
+  .hero-slide{
+    position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hero-slide.active{opacity:1;}
+  .hand-svg{width:70%;height:70%;}
+  .hero-tag{
+    position:absolute;bottom:24px;left:24px;background:rgba(255,255,255,0.9);
+    padding:12px 18px;border-radius:100px;font-size:13px;font-weight:600;
+    display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,0.06);
+  }
+  .hero-tag .dot{width:8px;height:8px;border-radius:50%;background:var(--sage-dark);}
+
+  /* SECTION HEAD */
+  .sec-eyebrow{
+    display:inline-block;font-size:13px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--accent-dark);font-weight:600;margin-bottom:14px;
+  }
+  .sec-title{font-size:clamp(28px,3.6vw,40px);margin-bottom:16px;}
+  .sec-desc{color:var(--ink-soft);max-width:620px;margin-bottom:44px;font-size:16px;}
+  section.tint{background:var(--bg-2);}
+
+  /* GALLERY */
+  .filter-tabs{display:flex;gap:10px;margin-bottom:40px;flex-wrap:wrap;}
+  .filter-btn{
+    padding:11px 24px;background:var(--card);border:1px solid var(--border);
+    color:var(--ink-soft);font-weight:600;cursor:pointer;font-size:14px;
+    border-radius:100px;transition:all .2s ease;font-family:'Inter',sans-serif;
+  }
+  .filter-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .filter-btn:hover:not(.active){border-color:var(--accent-dark);color:var(--ink);}
+
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+  }
+  .gallery-item{
+    position:relative;border-radius:16px;overflow:hidden;cursor:pointer;
+    aspect-ratio:3/4;transition:transform .5s ease, opacity .4s ease;
+    border:1px solid var(--border);
+  }
+  .gallery-item.hide{
+    opacity:0;transform:scale(0.9);position:absolute;pointer-events:none;
+    width:0;height:0;margin:0;
+  }
+  .gallery-item .ph{
+    width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    transition:transform .5s ease;
+  }
+  .gallery-item:hover .ph{transform:scale(1.08);}
+  .gallery-item .label{
+    position:absolute;bottom:0;left:0;right:0;padding:16px;
+    background:linear-gradient(0deg, rgba(0,0,0,0.45), transparent);
+    color:#fff;font-size:13px;font-weight:600;opacity:0;transition:opacity .3s ease;
+  }
+  .gallery-item:hover .label{opacity:1;}
+
+  /* Lightbox */
+  .lightbox{
+    position:fixed;inset:0;background:rgba(44,42,41,0.92);z-index:300;
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;pointer-events:none;transition:opacity .3s ease;
+  }
+  .lightbox.show{opacity:1;pointer-events:auto;}
+  .lightbox-box{
+    max-width:420px;width:90%;aspect-ratio:3/4;border-radius:20px;overflow:hidden;
+    transform:scale(0.85);transition:transform .3s ease;position:relative;
+  }
+  .lightbox.show .lightbox-box{transform:scale(1);}
+  .lightbox-close{
+    position:absolute;top:-46px;right:0;width:36px;height:36px;border-radius:50%;
+    background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;
+    color:#fff;cursor:pointer;
+  }
+
+  /* PRICE */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .price-card{
+    background:var(--card);border:1px solid var(--border);padding:36px 32px;
+    border-radius:var(--radius);transition:transform .3s ease, box-shadow .3s ease;
+    display:flex;flex-direction:column;
+  }
+  .price-card:hover{transform:translateY(-8px);box-shadow:0 24px 48px rgba(44,42,41,0.08);}
+  .price-card .ic-wrap{
+    width:52px;height:52px;border-radius:50%;background:var(--bg-2);
+    display:flex;align-items:center;justify-content:center;color:var(--accent-dark);
+    margin-bottom:22px;
+  }
+  .price-card h3{font-size:19px;margin-bottom:12px;}
+  .price-card p.desc{color:var(--ink-soft);font-size:14px;flex:1;margin-bottom:20px;}
+  .price-tag{
+    font-size:28px;font-weight:700;font-family:'Playfair Display',serif;
+    padding-top:16px;border-top:1px dashed var(--border);
+  }
+  .price-card.featured{border-color:var(--accent-dark);position:relative;}
+  .price-card.featured::before{
+    content:"Хит";position:absolute;top:-12px;right:28px;background:var(--accent);
+    color:var(--ink);font-size:12px;font-weight:700;padding:6px 16px;border-radius:100px;
+  }
+
+  /* SAFETY */
+  .safety-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .safety-card{text-align:left;}
+  .safety-card .ic-big{
+    width:60px;height:60px;background:var(--sage);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:var(--ink);
+    margin-bottom:22px;
+  }
+  .safety-card h3{font-size:18px;margin-bottom:12px;}
+  .safety-card p{color:var(--ink-soft);font-size:14px;}
+
+  /* BOOKING */
+  .booking-wrap{display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;align-items:start;}
+  .booking-facts{display:flex;flex-direction:column;gap:18px;margin-top:30px;}
+  .booking-fact{display:flex;gap:14px;align-items:flex-start;}
+  .booking-fact .ic{
+    width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:var(--card);
+    border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent-dark);
+  }
+  .booking-fact p{font-size:14px;color:var(--ink-soft);}
+
+  form.booking{
+    background:var(--card);border:1px solid var(--border);padding:40px;
+    border-radius:24px;
+  }
+  .field{margin-bottom:22px;}
+  .field label{
+    display:block;font-size:12px;text-transform:uppercase;letter-spacing:1px;
+    color:var(--ink-soft);margin-bottom:10px;font-weight:600;
+  }
+  .field select, .field input{
+    width:100%;padding:15px 18px;background:var(--bg);border:1px solid var(--border);
+    color:var(--ink);font-size:15px;border-radius:12px;font-family:'Inter',sans-serif;
+  }
+  .field select:focus, .field input:focus{outline:none;border-color:var(--accent-dark);}
+  .master-select{display:flex;gap:10px;flex-wrap:wrap;}
+  .master-opt{
+    flex:1;min-width:110px;padding:14px 10px;text-align:center;border:1px solid var(--border);
+    border-radius:12px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-soft);
+    transition:all .2s ease;
+  }
+  .master-opt.active{background:var(--accent);border-color:var(--accent-dark);color:var(--ink);}
+  form.booking .btn{width:100%;margin-top:6px;}
+
+  /* Modal */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(44,42,41,0.45);
+    display:flex;align-items:center;justify-content:center;z-index:200;
+    opacity:0;pointer-events:none;transition:opacity .3s ease;
+  }
+  .modal-overlay.show{opacity:1;pointer-events:auto;}
+  .modal-box{
+    background:var(--card);padding:48px 40px;max-width:420px;width:90%;text-align:center;
+    border-radius:24px;transform:scale(0.85);transition:transform .3s ease;
+    border:1px solid var(--accent);
+  }
+  .modal-overlay.show .modal-box{transform:scale(1);}
+  .modal-box .check{
+    width:66px;height:66px;border-radius:50%;background:var(--accent);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 22px;
+  }
+  .modal-box h3{margin-bottom:12px;font-size:22px;}
+  .modal-box p{color:var(--ink-soft);margin-bottom:26px;font-size:15px;}
+  .modal-box .btn{width:100%;}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:#f2ede7;padding:60px 0 26px;}
+  .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;margin-bottom:44px;}
+  .footer-logo{font-family:'Playfair Display',serif;font-size:26px;margin-bottom:16px;color:#fff;}
+  .footer-logo span{color:var(--accent);}
+  footer p{color:#b8b0a8;font-size:14px;margin-bottom:8px;}
+  footer h4{font-size:13px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:20px;color:#d8d0c8;font-family:'Inter',sans-serif;font-weight:600;}
+  footer ul li{margin-bottom:12px;}
+  footer ul a{color:#b8b0a8;font-size:14px;transition:color .2s;}
+  footer ul a:hover{color:var(--accent);}
+  .social-row{display:flex;gap:12px;margin-top:14px;}
+  .social-btn{
+    width:42px;height:42px;border:1px solid #45413d;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:#f2ede7;
+    transition:all .2s ease;
+  }
+  .social-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .footer-bottom{
+    border-top:1px solid #3a3632;padding-top:24px;display:flex;justify-content:space-between;
+    flex-wrap:wrap;gap:10px;color:#7d766f;font-size:13px;
+  }
+
+  @media(max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{order:-1;max-width:400px;margin:0 auto;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .price-grid{grid-template-columns:1fr;}
+    .safety-grid{grid-template-columns:1fr;}
+    .booking-wrap{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+    .burger{display:flex;}
+  }
+  @media(max-width:600px){
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr;}
+    section{padding:70px 0;}
+  }
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js');</script>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">NAIL <span>LAB</span></div>
+    <div class="nav-links">
+      <a href="#gallery">Портфолио</a>
+      <a href="#price">Услуги</a>
+      <a href="#safety">Стерильность</a>
+      <a href="#booking">Запись</a>
+    </div>
+    <a href="#booking" class="nav-cta">Записаться</a>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <div class="eyebrow">Студия маникюра</div>
+      <h1>Безупречный маникюр и уход за <em>вашими руками</em> в Москве.</h1>
+      <p class="sub">Подчеркнём вашу индивидуальность: от вечной классики до трендового ИИ-дизайна. Стерильность по ГОСТу, премиальные материалы и чашечка ароматного кофе для каждой гостьи.</p>
+      <a href="#booking" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+        Записаться на маникюр
+      </a>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="hero-slides" id="heroSlides">
+        <div class="hero-slide active">
+          <svg class="hand-svg" viewBox="0 0 200 220" fill="none">
+            <path d="M70 210c-10 0-20-8-22-20L38 120c-2-10 4-20 14-22 6-1 12 2 15 8l6 14V60a12 12 0 0 1 24 0v50-5a12 12 0 0 1 24 0v8-4a12 12 0 0 1 24 0v10a12 12 0 0 1 24 0v40c0 30-24 58-54 60z" stroke="#d9a7ac" stroke-width="2.5" fill="#FFF9F7"/>
+            <circle cx="52" cy="115" r="6" fill="#E8C5C8"/>
+            <circle cx="76" cy="102" r="6" fill="#E8C5C8"/>
+            <circle cx="100" cy="98" r="6" fill="#E8C5C8"/>
+            <circle cx="124" cy="102" r="6" fill="#E8C5C8"/>
+          </svg>
+        </div>
+        <div class="hero-slide">
+          <svg class="hand-svg" viewBox="0 0 200 220" fill="none">
+            <rect x="60" y="40" width="80" height="130" rx="40" fill="#F3EEE9" stroke="#D4DCCE" stroke-width="2.5"/>
+            <circle cx="100" cy="70" r="10" fill="#D4DCCE"/>
+            <circle cx="100" cy="105" r="10" fill="#E8C5C8"/>
+            <circle cx="100" cy="140" r="10" fill="#D4DCCE"/>
+          </svg>
+        </div>
+      </div>
+      <div class="frame"></div>
+      <div class="hero-tag"><span class="dot"></span> Live — процесс работы мастера</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="tint">
+  <div class="container reveal">
+    <span class="sec-eyebrow">Портфолио</span>
+    <h2 class="sec-title">Наш инстаграм-формат в действии</h2>
+    <p class="sec-desc">Только реальные работы наших мастеров. Найдите вдохновение и запишитесь на понравившийся дизайн.</p>
+
+    <div class="filter-tabs" id="filterTabs">
+      <button class="filter-btn active" data-cat="all">Все</button>
+      <button class="filter-btn" data-cat="nude">Нюд / Классика</button>
+      <button class="filter-btn" data-cat="trend">Трендовый дизайн</button>
+      <button class="filter-btn" data-cat="pedi">Педикюр</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section id="price">
+  <div class="container reveal">
+    <span class="sec-eyebrow">Прозрачный чек</span>
+    <h2 class="sec-title">Услуги и цены</h2>
+    <p class="sec-desc">Чётко расписанный состав каждой услуги — никаких доплат на месте.</p>
+
+    <div class="price-grid">
+      <div class="price-card featured">
+        <div class="ic-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/></svg></div>
+        <h3>Комплекс «Всё включено»</h3>
+        <p class="desc">Снятие старого покрытия + аппаратный/комбинированный маникюр + выравнивание ногтевой пластины + однотонное покрытие гель-лаком.</p>
+        <div class="price-tag">2 800 ₽</div>
+      </div>
+      <div class="price-card">
+        <div class="ic-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+        <h3>Маникюр + Сложный дизайн</h3>
+        <p class="desc">Комплекс «Всё включено» + ручная роспись / французский маникюр / стемпинг на всех ногтях.</p>
+        <div class="price-tag">3 900 ₽</div>
+      </div>
+      <div class="price-card">
+        <div class="ic-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9.5C1 8 3 4 7 4c2.2 0 3.8 1.3 5 3 1.2-1.7 2.8-3 5-3 4 0 6 4 4.5 7.5C19 16.5 12 21 12 21z"/></svg></div>
+        <h3>SPA-уход для рук</h3>
+        <p class="desc">Японский эко-маникюр, холодный парафин, лёгкий массаж и увлажнение маслом.</p>
+        <div class="price-tag">1 900 ₽</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section id="safety" class="tint">
+  <div class="container reveal">
+    <span class="sec-eyebrow">Ваша безопасность</span>
+    <h2 class="sec-title">Стерильность по ГОСТу</h2>
+    <p class="sec-desc">Понимаем, что безопасность в маникюре — это прежде всего здоровье. Показываем весь процесс открыто.</p>
+
+    <div class="safety-grid">
+      <div class="safety-card">
+        <div class="ic-big"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg></div>
+        <h3>3 этапа стерилизации</h3>
+        <p>Дезинфекция в растворе, предстерилизационная очистка и финальная обработка в медицинском сухожаре ГП-10 при 180°C.</p>
+      </div>
+      <div class="safety-card">
+        <div class="ic-big"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.77z"/></svg></div>
+        <h3>Крафт-пакет открывается при вас</h3>
+        <p>Все инструменты стерильны и извлекаются из индивидуального запечатанного пакета с индикатором качества прямо перед процедурой.</p>
+      </div>
+      <div class="safety-card">
+        <div class="ic-big"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg></div>
+        <h3>Расходники — одноразовые</h3>
+        <p>Пилочки, бафы и апельсиновые палочки утилизируем или отдаём вам после процедуры.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="container reveal">
+    <div class="booking-wrap">
+      <div>
+        <span class="sec-eyebrow">Онлайн-запись</span>
+        <h2 class="sec-title">Забронируйте визит в 2 клика</h2>
+        <p class="sec-desc">Записывайтесь на маникюр в любое время — даже ночью, когда студия закрыта.</p>
+        <div class="booking-facts">
+          <div class="booking-fact"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><p>Выберите мастера — топ, ведущего или любого свободного.</p></div>
+          <div class="booking-fact"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div><p>Укажите удобные дату и время.</p></div>
+          <div class="booking-fact"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><p>Оставьте контакт — подтвердим в Telegram или WhatsApp.</p></div>
+        </div>
+      </div>
+
+      <form class="booking" id="bookingForm">
+        <div class="field">
+          <label>Мастер</label>
+          <div class="master-select" id="masterSelect">
+            <div class="master-opt active" data-m="Любой мастер">Любой мастер</div>
+            <div class="master-opt" data-m="Ведущий мастер">Ведущий мастер</div>
+            <div class="master-opt" data-m="Топ-мастер">Топ-мастер</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Дата и время</label>
+          <input type="datetime-local" id="datetime" required>
+        </div>
+        <div class="field">
+          <label>Имя</label>
+          <input type="text" id="name" placeholder="Как к вам обращаться?" required>
+        </div>
+        <div class="field">
+          <label>Телефон</label>
+          <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Подтвердить визит</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">NAIL <span>LAB</span></div>
+        <p>Студия маникюра премиального уровня. Эстетика, безопасность и внимание к деталям в каждой процедуре.</p>
+        <div class="social-row">
+          <a class="social-btn" href="#" title="Telegram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></a>
+          <a class="social-btn" href="#" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="tel:+79995554433">+7 (999) 555-44-33</a></li>
+          <li><a href="mailto:hello@naillab.ru">hello@naillab.ru</a></li>
+          <li><a href="#">ул. Тверская, 12, этаж 2</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Время работы</h4>
+        <ul>
+          <li>Пн–Пт: 10:00 – 21:00</li>
+          <li>Сб–Вс: 10:00 – 20:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NAIL LAB. Все права защищены.</span>
+      <span>ИП Петрова А.С. ОГРНИП 000000000000000</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-box">
+    <div class="lightbox-close" id="lightboxClose">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </div>
+    <div id="lightboxContent" style="width:100%;height:100%;"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="check">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2C2A29" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+    </div>
+    <h3>Визит подтверждён!</h3>
+    <p id="modalText">Ждём вас в студии.</p>
+    <button class="btn btn-primary" id="modalClose">Прекрасно</button>
+  </div>
+</div>
+
+<script>
+  // ---- Reveal on scroll with fallback ----
+  const revealEls = document.querySelectorAll('.reveal');
+  function showEl(el){ el.classList.add('visible'); }
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ showEl(e.target); io.unobserve(e.target);} });
+    },{threshold:0.1, rootMargin:'0px 0px -50px 0px'});
+    revealEls.forEach(el=>io.observe(el));
+  } else {
+    revealEls.forEach(showEl);
+  }
+  window.addEventListener('load', ()=>{ setTimeout(()=>revealEls.forEach(showEl), 1200); });
+  setTimeout(()=>revealEls.forEach(showEl), 1500);
+
+  // ---- Hero slideshow ----
+  const slides = document.querySelectorAll('.hero-slide');
+  let slideIdx = 0;
+  setInterval(()=>{
+    slides[slideIdx].classList.remove('active');
+    slideIdx = (slideIdx+1) % slides.length;
+    slides[slideIdx].classList.add('active');
+  }, 3500);
+
+  // ---- Gallery data ----
+  const palettes = {
+    nude: ['#E8D9CE','#DCC8BB','#EFE0D2'],
+    trend: ['#E8C5C8','#D4DCCE','#F0D9E0'],
+    pedi: ['#D4DCCE','#C9D6C0','#E3ECD8']
+  };
+  const galleryItems = [
+    {cat:'nude', label:'Нюд классика №1'},
+    {cat:'trend', label:'Ажурный дизайн'},
+    {cat:'pedi', label:'SPA-педикюр'},
+    {cat:'nude', label:'Молочный френч'},
+    {cat:'trend', label:'ИИ-дизайн авангард'},
+    {cat:'nude', label:'Пудровый нюд'},
+    {cat:'pedi', label:'Педикюр классик'},
+    {cat:'trend', label:'Стемпинг геометрия'},
+    {cat:'nude', label:'Бежевый однотон'},
+    {cat:'trend', label:'Ручная роспись'},
+    {cat:'pedi', label:'Френч на педикюре'},
+    {cat:'trend', label:'Омбре градиент'}
+  ];
+
+  function iconSvg(cat){
+    if(cat==='nude') return '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#2C2A29" stroke-opacity="0.35" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>';
+    if(cat==='trend') return '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#2C2A29" stroke-opacity="0.35" stroke-width="1.5"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/></svg>';
+    return '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#2C2A29" stroke-opacity="0.35" stroke-width="1.5"><path d="M12 21s-7-4.5-9.5-9.5C1 8 3 4 7 4c2.2 0 3.8 1.3 5 3 1.2-1.7 2.8-3 5-3 4 0 6 4 4.5 7.5C19 16.5 12 21 12 21z"/></svg>';
+  }
+
+  const grid = document.getElementById('galleryGrid');
+  galleryItems.forEach((item, i)=>{
+    const pal = palettes[item.cat];
+    const color = pal[i % pal.length];
+    const div = document.createElement('div');
+    div.className = 'gallery-item';
+    div.dataset.cat = item.cat;
+    div.innerHTML = `
+      <div class="ph" style="background:linear-gradient(150deg, ${color}, #FAF7F4);">${iconSvg(item.cat)}</div>
+      <div class="label">${item.label}</div>
+    `;
+    div.addEventListener('click', ()=>openLightbox(color, item.label, item.cat));
+    grid.appendChild(div);
+  });
+
+  // ---- Filter tabs ----
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  filterBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      filterBtns.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      document.querySelectorAll('.gallery-item').forEach(el=>{
+        const match = cat === 'all' || el.dataset.cat === cat;
+        el.classList.toggle('hide', !match);
+      });
+    });
+  });
+
+  // ---- Lightbox ----
+  const lightbox = document.getElementById('lightbox');
+  const lightboxContent = document.getElementById('lightboxContent');
+  function openLightbox(color, label, cat){
+    lightboxContent.innerHTML = `
+      <div style="width:100%;height:100%;background:linear-gradient(150deg, ${color}, #FAF7F4);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;">
+        ${iconSvg(cat).replace('width="46" height="46"','width="80" height="80"')}
+        <div style="font-family:'Playfair Display',serif;font-size:20px;color:#2C2A29;">${label}</div>
+      </div>`;
+    lightbox.classList.add('show');
+  }
+  document.getElementById('lightboxClose').addEventListener('click', ()=>lightbox.classList.remove('show'));
+  lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) lightbox.classList.remove('show'); });
+
+  // ---- Master select ----
+  const masterOpts = document.querySelectorAll('.master-opt');
+  let selectedMaster = 'Любой мастер';
+  masterOpts.forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      masterOpts.forEach(o=>o.classList.remove('active'));
+      opt.classList.add('active');
+      selectedMaster = opt.dataset.m;
+    });
+  });
+
+  // ---- Booking form ----
+  const form = document.getElementById('bookingForm');
+  const overlay = document.getElementById('modalOverlay');
+  const modalText = document.getElementById('modalText');
+
+  function formatDateTime(value){
+    if(!value) return '';
+    const d = new Date(value);
+    const dd = String(d.getDate()).padStart(2,'0');
+    const mm = String(d.getMonth()+1).padStart(2,'0');
+    const hh = String(d.getHours()).padStart(2,'0');
+    const min = String(d.getMinutes()).padStart(2,'0');
+    return `${dd}.${mm} в ${hh}:${min}`;
+  }
+
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const dt = document.getElementById('datetime').value;
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    if(!dt || !name || !phone) return;
+    const formatted = formatDateTime(dt);
+    modalText.textContent = `${name}, ждём вас ${formatted} у мастера: «${selectedMaster}». Мы свяжемся с вами для подтверждения.`;
+    overlay.classList.add('show');
+  });
+
+  document.getElementById('modalClose').addEventListener('click', ()=>{
+    overlay.classList.remove('show');
+    form.reset();
+    masterOpts.forEach(o=>o.classList.remove('active'));
+    masterOpts[0].classList.add('active');
+    selectedMaster = 'Любой мастер';
+  });
+  overlay.addEventListener('click', (e)=>{ if(e.target === overlay) overlay.classList.remove('show'); });
+</script>
+
+</body>
+</html>
